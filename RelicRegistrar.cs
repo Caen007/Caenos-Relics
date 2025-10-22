@@ -235,7 +235,7 @@ namespace Caenos.CaenosRelics
                 destroyVFX = ZNetScene.instance?.GetPrefab("vfx_destroyed");
                 destroySFX = ZNetScene.instance?.GetPrefab("sfx_wood_break");
             }
-            // Ceramics / porcelain group
+            // Ceramics / porcelain group /
             else if (
                 reg.PrefabName == "v2_teapot" ||
                 reg.PrefabName == "v2_cup1" ||
