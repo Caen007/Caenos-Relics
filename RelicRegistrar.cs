@@ -44,9 +44,22 @@ namespace Caenos.CaenosRelics
     }, "A custom decorative piece.", "statue"),
 
     // 2.
-    new RelicRegistration("v2_gargoylestatue", "Gargoyle II", new[] {
-        new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
-    }, "A custom decorative piece.", "statue"),
+   new RelicRegistration("v2_PersianRug_1", "Rug 1", new[] {
+     new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
+   }, "A custom decorative piece.", "statue"),
+
+      new RelicRegistration("v2_PersianRug_2", "Rug 2", new[] {
+     new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
+   }, "A custom decorative piece.", "statue"),
+
+         new RelicRegistration("v2_PersianRug_3", "Rug 3", new[] {
+     new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
+   }, "A custom decorative piece.", "statue"),
+
+    new RelicRegistration("Jute_Stairs_Rug", "Jute Rug", new[] {
+     new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
+   }, "A custom decorative piece.", "statue"),
+
 
     // 3.
     new RelicRegistration("v2_TakersUnderwold", "The Family", new[] {
@@ -69,9 +82,9 @@ namespace Caenos.CaenosRelics
     }, "Takers Underworld S2 Elder Boss Fight 714.", "clutter"),
 
     // 7.
-    new RelicRegistration("v2_LionKing", "The Lion King Banner.", new[] {
-        new RequirementConfig("Wood", 20), new RequirementConfig("FineWood", 20)
-    }, "King of the jungle.", "clutter"),
+    //new RelicRegistration("v2_LionKing", "The Lion King Banner.", new[] {
+      //  new RequirementConfig("Wood", 20), new RequirementConfig("FineWood", 20)
+    //}, "King of the jungle.", "clutter"),
 
     // 8.
     new RelicRegistration("v2_bigplate", "Porcelain Tea Big Plate", new[] {
@@ -119,9 +132,9 @@ namespace Caenos.CaenosRelics
     }, "A custom decorative piece.", "clutter"),
 
     // 17.
-    new RelicRegistration("v2_NiceChair","Just a nice chair", new[] {
-        new RequirementConfig("FineWood", 15), new RequirementConfig("Resin", 2)
-    }, "A custom decorative piece.", "furniture"),
+    //new RelicRegistration("v2_NiceChair","Just a nice chair", new[] {
+      //  new RequirementConfig("FineWood", 15), new RequirementConfig("Resin", 2)
+   // }, "A custom decorative piece.", "furniture"),
 
     // 18.
     new RelicRegistration("v2_ChineseVase","Just a nice Vase", new[] {
@@ -134,9 +147,9 @@ namespace Caenos.CaenosRelics
     }, "A custom decorative piece.", "clutter"),
 
     // 20.
-    new RelicRegistration("v2_PersianRug","A Persian Rug", new[] {
-        new RequirementConfig("LinenThread", 10), new RequirementConfig("DeerHide", 4), new RequirementConfig("LoxPelt", 2)
-    }, "An ornate woven carpet that radiates comfort and prestige.", "furniture"),
+    new RelicRegistration("Chinese_Lamp_Purple","Chinese Lamp", new[] {
+        new RequirementConfig("Iron", 10), new RequirementConfig("Wood", 4),new RequirementConfig("Resin", 4)
+    }, "", "furniture"),
 
     // 21.
     new RelicRegistration("v2_Classic_Iron_Bench","Classic Iron Bench", new[] {
