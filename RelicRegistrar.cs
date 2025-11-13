@@ -60,6 +60,27 @@ namespace Caenos.CaenosRelics
      new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
    }, "A custom decorative piece.", "statue"),
 
+        new RelicRegistration("Jute_Stairs_Rug_Blue", "Jute Rug Blue", new[] {
+     new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
+   }, "A custom decorative piece.", "statue"),
+
+        new RelicRegistration("Jute_Stairs_Rug_Small", "Jute Rug Small", new[] {
+     new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
+   }, "A custom decorative piece.", "statue"),
+
+        new RelicRegistration("Jute_Stairs_Runed", "Jute Rug Runed", new[] {
+     new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
+   }, "A custom decorative piece.", "statue"),
+
+
+        new RelicRegistration("Stairs_Rug_Wool", "Wool Rug for stairs", new[] {
+     new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
+   }, "A custom decorative piece.", "statue"),
+
+                new RelicRegistration("Stairs_Rug_Green", "Wool Rug for stairs", new[] {
+     new RequirementConfig("Stone", 40), new RequirementConfig("FineWood", 5)
+   }, "A custom decorative piece.", "statue"),
+
 
     // 3.
     new RelicRegistration("v2_TakersUnderwold", "The Family", new[] {
