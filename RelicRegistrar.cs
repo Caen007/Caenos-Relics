@@ -172,6 +172,18 @@ namespace Caenos.CaenosRelics
         new RequirementConfig("Iron", 10), new RequirementConfig("Wood", 4),new RequirementConfig("Resin", 4)
     }, "", "furniture"),
 
+        new RelicRegistration("Classic_Lamp","Street Lamp", new[] {
+        new RequirementConfig("Iron", 10), new RequirementConfig("Wood", 4),new RequirementConfig("Resin", 4)
+    }, "", "furniture"),
+
+            new RelicRegistration("Classic_Lamp_Pink","Pink Street Lamp", new[] {
+        new RequirementConfig("Iron", 10), new RequirementConfig("Wood", 4),new RequirementConfig("Resin", 4)
+    }, "", "furniture"),
+
+                        new RelicRegistration("Japanese_Lamp","Japanese Street Lamp", new[] {
+        new RequirementConfig("Iron", 10), new RequirementConfig("Wood", 4),new RequirementConfig("Resin", 4)
+    }, "", "furniture"),
+
     // 21.
     new RelicRegistration("v2_Classic_Iron_Bench","Classic Iron Bench", new[] {
         new RequirementConfig("Iron", 10), new RequirementConfig("Wood", 4)
