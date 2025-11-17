@@ -14,7 +14,7 @@ namespace Caenos.CaenosRelics
     {
         public const string PluginGUID = "Caenos.CaenosRelics";
         public const string PluginName = "Caenos Relics";
-        public const string PluginVersion = "2.6.9";
+        public const string PluginVersion = "3.6.9";
 
         private AssetBundle relicsBundle;
 

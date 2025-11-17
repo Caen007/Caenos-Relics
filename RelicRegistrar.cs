@@ -83,6 +83,11 @@ namespace Caenos.CaenosRelics
             new RelicRegistration("Stairs_Rug_Green","Wool Rug for stairs", new[]{
                 new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
             },"A custom decorative piece.","statue"),
+            
+            // 10.1
+            new RelicRegistration("Red_2m_semiround_rug","Red Rug 2m semiround", new[]{
+                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
+            },"A custom decorative piece.","statue"),
 
             // 11.
             new RelicRegistration("v2_TakersUnderwold","The Family", new[]{
@@ -145,9 +150,9 @@ namespace Caenos.CaenosRelics
             },"A custom decorative piece.","clutter"),
 
             // 23.
-            new RelicRegistration("v2_AsianTeaSetPlate","Asian Tea Set Plate", new[]{
-                new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
+            //new RelicRegistration("v2_AsianTeaSetPlate","Asian Tea Set Plate", new[]{
+            //    new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
+            //},"A custom decorative piece.","clutter"),
 
             // 24.
             new RelicRegistration("v2_ChineseVase","Just a nice Vase", new[]{
@@ -159,20 +164,14 @@ namespace Caenos.CaenosRelics
                 new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
             },"A custom decorative piece.","clutter"),
 
-            // 26.
-            new RelicRegistration("Chinese_Lamp_Purple","Chinese Lamp", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","furniture"),
+            // 26. (Chinese_Lamp_Purple) REMOVED ON PURPOSE
 
             // 27.
             new RelicRegistration("Classic_Lamp","Street Lamp", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
             },"","furniture"),
 
-            // 28.
-            new RelicRegistration("Classic_Lamp_Pink","Pink Street Lamp", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","furniture"),
+            // 28. Classic_Lamp_Pink REMOVED ON PURPOSE
 
             // 29.
             new RelicRegistration("Japanese_Lamp","Japanese Street Lamp", new[]{
@@ -190,24 +189,62 @@ namespace Caenos.CaenosRelics
             },"Dvergr Forged Classic Iron 2x Lamp.","furniture"),
 
             // 32.
+            new RelicRegistration("Classic_Double_Lamp_2","Classic Double Lamp II", new[]{
+                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
+            },"Dvergr Forged Classic Iron 2x Lamp.","furniture"),
+
+            // 32.1 Classic_Double_Lamp_Pink_2 REMOVED ON PURPOSE
+
+            // 33.
             new RelicRegistration("v2_classic_bin","Classic Garden Bin", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4)
             },"Dvergr Forged Classic Iron Bin.","furniture"),
 
-            // 33.
+            // 34.
             new RelicRegistration("v2_Classic_Single_Lamp","Classic Single Lamp", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
             },"Dvergr Forged Classic Iron 1x Lamp.","furniture"),
 
-            // 34.
+            // 35.
             new RelicRegistration("Chinese_Lamp","Chinese Lamp", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
             },"","furniture"),
 
-            // 35.
+            // 36.
             new RelicRegistration("v2_classic_quad_light","Classic Quad Lamp", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"Dvergr Forged Classic Iron 4x Lamp.","furniture")
+            },"Dvergr Forged Classic Iron 4x Lamp.","furniture"),
+
+            // 37.
+            new RelicRegistration("Classic_Wall_Lamp","Classic Wall Lamp", new[]{
+                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
+            },"Dvergr Forged Classic Iron Wall Lamp.","furniture"),
+
+            // 38. Classic_Wall_Lamp_Pink REMOVED ON PURPOSE
+
+            // 39.
+            new RelicRegistration("Classic_Wall_Lamp_2","Classic Wall Lamp II", new[]{
+                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
+            },"Dvergr Forged Classic Iron Wall Lamp.","furniture"),
+
+            // 40. Classic_Wall_Lamp_Pink_2 REMOVED ON PURPOSE
+
+            // 41.
+            new RelicRegistration("M_tracks","long track", new[]{
+                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
+            },"","building"),
+
+            new RelicRegistration("M_HTrain","Train", new[]{
+                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
+            },"","building"),
+
+            new RelicRegistration("tracks_1_2_curved","curved track", new[]{
+                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
+            },"","building"),
+
+            new RelicRegistration("tracks_1_2","1/2 track", new[]{
+                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
+            },"","building")
         };
 
         public static IEnumerable<string> GetAllCategories() =>
@@ -258,13 +295,14 @@ namespace Caenos.CaenosRelics
             HashSet<string> ceramic = new()
             {
                 "v2_teapot","v2_cup1","v2_justcup1","v2_justplate1",
-                "v2_bigplate","v2_asianteapot","v2_asianteacup",
-                "v2_asianteapotlid","v2_asianteasetplate"
+                "v2_bigplate","v2_AsianTeaPot","v2_AsianTeaCup",
+                "v2_AsianTeaPotLid"
             };
 
             bool isCeramic = ceramic.Contains(reg.PrefabName);
             bool isRug = n.Contains("rug") || n.Contains("carpet");
             bool isLamp = n.Contains("lamp") || n.Contains("lantern");
+            bool isTrackOrTrain = n.Contains("track") || n.Contains("train");
 
             if (isCeramic)
             {
@@ -277,7 +315,7 @@ namespace Caenos.CaenosRelics
                 destroyVFX = ZNetScene.instance?.GetPrefab("vfx_destroyed");
                 destroySFX = ZNetScene.instance?.GetPrefab("sfx_wood_break");
             }
-            else if (isLamp)
+            else if (isLamp || isTrackOrTrain)
             {
                 vfxPlace = ZNetScene.instance?.GetPrefab("vfx_Place_stone");
                 sfxPlace = ZNetScene.instance?.GetPrefab("sfx_build_hammer_metal");
@@ -318,6 +356,12 @@ namespace Caenos.CaenosRelics
                 piece.m_icon = icon;
             else
                 Debug.LogWarning($"[CaenosRelics] Icon not found for prefab: {reg.PrefabName}");
+
+            // Attach LampColorSwitcher to all lamps
+            if (isLamp && prefab.GetComponent<LampColorSwitcher>() == null)
+            {
+                prefab.AddComponent<LampColorSwitcher>();
+            }
 
             var config = new PieceConfig
             {
