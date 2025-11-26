@@ -47,6 +47,9 @@
 	  <Reference Include="UnityEngine.ImageConversionModule">
 	    <HintPath>Libs\UnityEngine.ImageConversionModule.dll</HintPath>
 	  </Reference>
+	  <Reference Include="UnityEngine.ParticleSystemModule">
+	    <HintPath>..\..\U Projects\RavenwoodRandomRelics\RavenwoodRandomRelicsUnity\Libs\UnityEngine.ParticleSystemModule.dll</HintPath>
+	  </Reference>
 	  <Reference Include="UnityEngine.PhysicsModule">
 	    <HintPath>Libs\UnityEngine.PhysicsModule.dll</HintPath>
 	  </Reference>
