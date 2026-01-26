@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using BepInEx.Configuration;
 
-namespace Caenos.CaenosRelics
+namespace Moonforged.BuildPieces
 {
     /// <summary>
     /// Minimal config sync layer. Keeps config entries consistent across client/server.

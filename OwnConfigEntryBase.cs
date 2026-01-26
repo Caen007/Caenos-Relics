@@ -1,4 +1,4 @@
-﻿namespace Caenos.CaenosRelics
+﻿namespace Moonforged.BuildPieces
 {
     /// <summary>
     /// Base class for synced config entries. Used by ConfigSync.

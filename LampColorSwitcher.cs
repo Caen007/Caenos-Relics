@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Caenos.CaenosRelics
+namespace Moonforged.BuildPieces
 {
     public class LampColorSwitcher : MonoBehaviour, Interactable, Hoverable
     {
@@ -8,7 +8,8 @@ namespace Caenos.CaenosRelics
         private const int OFF_INDEX = -1;
 
         private Light[] lights;
-        private Renderer[] renderers;
+        private Renderer[] allRenderers;
+        private Renderer[] bulbRenderers;   // ONLY the bulb meshes
 
         private LightFlicker[] flickers;
         private LightLod[] lods;
@@ -16,12 +17,13 @@ namespace Caenos.CaenosRelics
 
         private ZNetView znv;
 
+        // ---- COLOR CYCLE ----
         private readonly Color[] colors = new Color[]
         {
-            new Color(1.00f, 0.82f, 0.28f),
-            new Color(0.22f, 0.85f, 0.32f),
-            new Color(0.28f, 0.48f, 0.95f),
-            new Color(0.95f, 0.30f, 0.70f)
+            new Color(1.00f, 0.82f, 0.28f),   // Yellow
+            new Color(0.22f, 0.85f, 0.32f),   // Green
+            new Color(0.28f, 0.48f, 0.95f),   // Blue
+            new Color(0.95f, 0.30f, 0.70f)    // Dvergr Pink
         };
 
         private readonly string[] names = new string[]
@@ -35,7 +37,18 @@ namespace Caenos.CaenosRelics
         void Awake()
         {
             lights = GetComponentsInChildren<Light>(true);
-            renderers = GetComponentsInChildren<Renderer>(true);
+            allRenderers = GetComponentsInChildren<Renderer>(true);
+
+            // ONLY grab renderers that contain the bulb material
+            bulbRenderers = System.Array.FindAll(allRenderers, r =>
+            {
+                foreach (var m in r.sharedMaterials)
+                {
+                    if (m != null && m.name.StartsWith("M_Bulb"))
+                        return true;
+                }
+                return false;
+            });
 
             flickers = GetComponentsInChildren<LightFlicker>(true);
             lods = GetComponentsInChildren<LightLod>(true);
@@ -90,13 +103,9 @@ namespace Caenos.CaenosRelics
             }
 
             if (index < colors.Length - 1)
-            {
                 index++;
-            }
             else
-            {
                 index = OFF_INDEX;
-            }
 
             zdo.Set(ZDO_KEY, index);
             znv.InvokeRPC(ZNetView.Everybody, "SetLampState", index);
@@ -119,23 +128,15 @@ namespace Caenos.CaenosRelics
         {
             if (index == OFF_INDEX)
             {
+                // lights OFF
                 foreach (var l in lights)
-                {
-                    if (!l) continue;
-                    l.enabled = false;
-                }
+                    if (l) l.enabled = false;
 
                 foreach (var f in flickers)
-                {
-                    if (!f) continue;
-                    f.enabled = false;
-                }
+                    if (f) f.enabled = false;
 
                 foreach (var ld in lods)
-                {
-                    if (!ld) continue;
-                    ld.enabled = false;
-                }
+                    if (ld) ld.enabled = false;
 
                 foreach (var p in particles)
                 {
@@ -144,9 +145,9 @@ namespace Caenos.CaenosRelics
                     p.gameObject.SetActive(false);
                 }
 
-                foreach (var r in renderers)
+                // only bulbs get emission control
+                foreach (var r in bulbRenderers)
                 {
-                    if (!r) continue;
                     foreach (var m in r.materials)
                     {
                         if (m.HasProperty("_EmissionColor"))
@@ -156,9 +157,11 @@ namespace Caenos.CaenosRelics
                         }
                     }
                 }
+
                 return;
             }
 
+            // ON: set light color
             Color c = colors[index];
 
             foreach (var l in lights)
@@ -169,16 +172,10 @@ namespace Caenos.CaenosRelics
             }
 
             foreach (var f in flickers)
-            {
-                if (!f) continue;
-                f.enabled = true;
-            }
+                if (f) f.enabled = true;
 
             foreach (var ld in lods)
-            {
-                if (!ld) continue;
-                ld.enabled = true;
-            }
+                if (ld) ld.enabled = true;
 
             foreach (var p in particles)
             {
@@ -187,15 +184,15 @@ namespace Caenos.CaenosRelics
                 p.Play();
             }
 
-            foreach (var r in renderers)
+            // ONLY affect bulb materials
+            foreach (var r in bulbRenderers)
             {
-                if (!r) continue;
                 foreach (var m in r.materials)
                 {
                     if (m.HasProperty("_EmissionColor"))
                     {
                         m.EnableKeyword("_EMISSION");
-                        m.SetColor("_EmissionColor", c * 1.3f);
+                        m.SetColor("_EmissionColor", c * 3f);
                     }
                 }
             }
@@ -204,9 +201,7 @@ namespace Caenos.CaenosRelics
         public string GetHoverText()
         {
             if (index == OFF_INDEX)
-            {
                 return "[E] Turn On";
-            }
 
             return $"[E] Change color ({names[index]})";
         }

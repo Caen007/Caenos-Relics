@@ -1,6 +1,6 @@
 ﻿using BepInEx.Configuration;
 
-namespace Caenos.CaenosRelics
+namespace Moonforged.BuildPieces
 {
     /// <summary>
     /// Manages configuration entries for relics, using ConfigSync to allow sync across server/client.

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Caenos.CaenosRelics
+namespace Moonforged.BuildPieces
 {
     /// <summary>
     /// Tracks placed instances in a shared list. Matches your current safeguard pattern.

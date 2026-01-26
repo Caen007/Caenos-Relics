@@ -1,6 +1,6 @@
 ﻿using BepInEx.Configuration;
 
-namespace Caenos.CaenosRelics
+namespace Moonforged.BuildPieces
 {
     /// <summary>
     /// Wrapper around a BepInEx ConfigEntry that can be synchronized.

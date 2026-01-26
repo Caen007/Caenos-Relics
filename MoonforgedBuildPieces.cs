@@ -6,15 +6,15 @@ using Jotunn.Managers;
 using HarmonyLib;
 using System.Collections.Generic;
 
-namespace Caenos.CaenosRelics
+namespace Moonforged.BuildPieces
 {
     [BepInPlugin(PluginGUID, PluginName, PluginVersion)]
     [BepInDependency(Jotunn.Main.ModGuid)]
-    public class CaenosRelics : BaseUnityPlugin
+    public class MoonforgedBuildPieces : BaseUnityPlugin
     {
-        public const string PluginGUID = "Caenos.CaenosRelics";
-        public const string PluginName = "Caenos Relics";
-        public const string PluginVersion = "3.6.9";
+        public const string PluginGUID = "Moonforged.BuildPieces";
+        public const string PluginName = "Moonforged Build Pieces";
+        public const string PluginVersion = "1.0.4";
 
         private AssetBundle relicsBundle;
 
@@ -33,9 +33,20 @@ namespace Caenos.CaenosRelics
 
         private void Awake()
         {
-            new Harmony("caenos.scalingdebug").PatchAll();
+            new Harmony("moonforged.buildpieces.scalingdebug").PatchAll();
 
-            string resourcePath = "CaenosRelics.underworld";
+            // INIT CONFIG SYSTEM
+            RelicConfigManager.Init(PluginGUID, Config);
+
+#if DEBUG
+            // DEBUG: PRINT ALL EMBEDDED RESOURCES SO WE KNOW THE REAL NAME
+            foreach (var res in Assembly.GetExecutingAssembly().GetManifestResourceNames())
+                Logger.LogInfo("FOUND RESOURCE: " + res);
+#endif
+
+            // FIXED: use the REAL embedded resource name found in the log
+            string resourcePath = "Moonforged.BuildPieces.mbp";
+
             relicsBundle = EmbeddedAssetBundleLoader.LoadBundle(resourcePath);
 
             if (relicsBundle == null)
@@ -45,6 +56,9 @@ namespace Caenos.CaenosRelics
             }
 
             TrackAllPrefabsInBundle(relicsBundle);
+
+            // Initialize configurable hammer categories (furniture/building/clutter/statues)
+            RelicRegistrar.InitConfig(Config);
 
             foreach (var category in RelicRegistrar.GetAllCategories())
                 PieceManager.Instance.AddPieceCategory(category);
