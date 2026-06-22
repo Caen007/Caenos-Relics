@@ -203,6 +203,8 @@ namespace Caenos.CaenosRelics
 
         public string GetHoverText()
         {
+            string cleanName = GetCleanDoorName();
+
             if (!IsValid())
             {
                 return "";
@@ -215,25 +217,62 @@ namespace Caenos.CaenosRelics
 
             if (m_checkGuardStone && !PrivateArea.CheckAccess(transform.position, 0f, false))
             {
-                return Localize(m_name + "\n$piece_noaccess");
+                return cleanName + "\n[<color=yellow><b>E</b></color>] No access";
             }
 
             if (CanInteract())
             {
-                if (GetState() != 0)
+                bool isOpen = GetState() != 0;
+                string action;
+
+                if (isOpen)
                 {
-                    return Localize(m_name + "\n[<color=yellow><b>$KEY_Use</b></color>] " + (m_invertedOpenClosedText ? "$piece_door_open" : "$piece_door_close"));
+                    action = m_invertedOpenClosedText ? "Open" : "Close";
+                }
+                else
+                {
+                    action = m_invertedOpenClosedText ? "Close" : "Open";
                 }
 
-                return Localize(m_name + "\n[<color=yellow><b>$KEY_Use</b></color>] " + (m_invertedOpenClosedText ? "$piece_door_close" : "$piece_door_open"));
+                return cleanName + "\n[<color=yellow><b>E</b></color>] " + action;
             }
 
-            return Localize(m_name);
+            return cleanName;
+        }
+
+        private string GetCleanDoorName()
+        {
+            if (string.IsNullOrEmpty(m_name))
+            {
+                return CleanDoorName(name);
+            }
+
+            return CleanDoorName(m_name);
+        }
+
+        private static string CleanDoorName(string value)
+        {
+            if (string.IsNullOrEmpty(value))
+            {
+                return "Door";
+            }
+
+            if (value == "MainGate")
+            {
+                return "Main Gate";
+            }
+
+            if (value == "Roof_Door")
+            {
+                return "Roof Door";
+            }
+
+            return value.Replace("_", " ");
         }
 
         public string GetHoverName()
         {
-            return m_name;
+            return GetCleanDoorName();
         }
 
         public bool Interact(Humanoid character, bool hold, bool alt)

@@ -44,39 +44,15 @@ namespace Caenos.CaenosRelics
                 new RequirementConfig("Coins",200), new RequirementConfig("FineWood",20)
             },"A custom decorative piece.","statue"),
 
-          
+           
 
             // ---------------------- Train / Tracks --------------
 
-            // 42.
-            new RelicRegistration("M_tracks","long track", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-
-            // 43.
-            new RelicRegistration("M_HTrain","Train", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-
-            // 44.
-            new RelicRegistration("tracks_1_2_curved","curved track", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-
-            // 45.
-            new RelicRegistration("tracks_1_2","1/2 track", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-
-            // 46.
-            new RelicRegistration("Moonforged_Floor","Floor 1x1", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-
+           
                         // 47.
-            new RelicRegistration("D_Wall","Dragon Wall", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
+           // new RelicRegistration("D_Wall","Dragon Wall", new[]{
+            //    new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
+           // },"","building"),
 
             // 47.
             new RelicRegistration("DragonPen","Dragon Pen", new[]{
@@ -300,6 +276,37 @@ namespace Caenos.CaenosRelics
                 {
                     ConfigureChildDoor(doorTransform.gameObject, rootZNetView, doorName, smallDoorOpenSfx, smallDoorCloseSfx);
                 }
+            }
+
+            Transform roofDoorTransform = FindDeepChild(prefab.transform, "Roof_Door");
+            if (roofDoorTransform == null)
+            {
+                Debug.LogWarning("[CaenosRelics] DragonPen roof door not found: Roof_Door");
+            }
+            else
+            {
+                Transform roofDoor1Transform = FindDeepChild(roofDoorTransform, "Door1");
+                Transform roofDoor2Transform = FindDeepChild(roofDoorTransform, "Door2");
+
+                if (roofDoor1Transform == null)
+                {
+                    Debug.LogWarning("[CaenosRelics] DragonPen roof door child not found: Roof_Door/Door1");
+                }
+                else
+                {
+                    ConfigureChildDoor(roofDoor1Transform.gameObject, rootZNetView, "Roof_Door_Door1", smallDoorOpenSfx, smallDoorCloseSfx);
+                }
+
+                if (roofDoor2Transform == null)
+                {
+                    Debug.LogWarning("[CaenosRelics] DragonPen roof door child not found: Roof_Door/Door2");
+                }
+                else
+                {
+                    ConfigureChildDoor(roofDoor2Transform.gameObject, rootZNetView, "Roof_Door_Door2", smallDoorOpenSfx, smallDoorCloseSfx);
+                }
+
+                RoofDoorAxisRemapperInstaller.Apply(roofDoorTransform.gameObject, rootZNetView);
             }
         }
 
