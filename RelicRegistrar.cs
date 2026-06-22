@@ -3,6 +3,7 @@ using System.Linq;
 using Jotunn.Entities;
 using Jotunn.Configs;
 using UnityEngine;
+using UnityEngine.Rendering;
 using Jotunn.Managers;
 using Caenos.CaenosRelics;
 
@@ -36,305 +37,53 @@ namespace Caenos.CaenosRelics
 
         public static readonly List<RelicRegistration> AllRegistrations = new()
         {
+            // ---------------------- Statue ----------------------
+
             // 1.
             new RelicRegistration("v2_undertaker","Undertaker", new[]{
                 new RequirementConfig("Coins",200), new RequirementConfig("FineWood",20)
             },"A custom decorative piece.","statue"),
 
-            // 2.
-            new RelicRegistration("v2_PersianRug_1","Rug 1", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
+          
 
-            // 3.
-            new RelicRegistration("v2_PersianRug_2","Rug 2", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
+            // ---------------------- Train / Tracks --------------
 
-            // 4.
-            new RelicRegistration("v2_PersianRug_3","Rug 3", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 5.
-            new RelicRegistration("Jute_Stairs_Rug","Jute Rug", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 6.
-            new RelicRegistration("Jute_Stairs_Rug_Blue","Jute Rug Blue", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 7.
-            new RelicRegistration("Jute_Stairs_Rug_Blue_Runed","Jute Runed Rug Blue", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 8.
-            new RelicRegistration("Jute_Stairs_Rug_Small","Jute Rug Small", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 9.
-            new RelicRegistration("Jute_Stairs_Runed","Jute Rug Runed", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 10.
-            new RelicRegistration("Stairs_Rug_Wool","Wool Rug for stairs", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 11.
-            new RelicRegistration("Stairs_Rug_Green_Runed","Green Runed Rug for stairs", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 12.
-            new RelicRegistration("Stairs_Rug_Green","Green Rug for stairs", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 13.
-            new RelicRegistration("v2_BlueRug","Blue Rug", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-            
-            // 14.
-            new RelicRegistration("Red_2m_semiround_rug","Red Rug 2m semiround", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 15.
-            new RelicRegistration("v2_TakersUnderwold","The Family", new[]{
-                new RequirementConfig("Wood",20), new RequirementConfig("FineWood",20)
-            },"Takers Underworld Family Picture.","clutter"),
-
-            // 16.
-            new RelicRegistration("v2_EikthyrUS","The Eikthyr Boss Fight US side.", new[]{
-                new RequirementConfig("Wood",20), new RequirementConfig("FineWood",20)
-            },"Takers Underworld S2 Eikthyr Boss Fight US side.","clutter"),
-
-            // 17.
-            new RelicRegistration("v2_EikthyrEU","The Eikthyr Boss Fight EU side.", new[]{
-                new RequirementConfig("Wood",20), new RequirementConfig("FineWood",20)
-            },"Takers Underworld S2 Eikthyr Boss Fight EU side.","clutter"),
-
-            // 18.
-            new RelicRegistration("v2_ElderBossFight714","Elder Boss FIght 714.", new[]{
-                new RequirementConfig("Wood",20), new RequirementConfig("FineWood",20)
-            },"Takers Underworld S2 Elder Boss Fight 714.","clutter"),
-
-            // 19.
-            new RelicRegistration("v2_bigplate","Porcelain Tea Big Plate", new[]{
-                new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
-
-            // 20.
-            new RelicRegistration("v2_cup1","Porcelain Tea Cup", new[]{
-                new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
-
-            // 21.
-            new RelicRegistration("v2_justplate1","Porcelain Tea Big Plate II", new[]{
-                new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
-
-            // 22.
-            new RelicRegistration("v2_justcup1","Porcelain Tea Cup II", new[]{
-                new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
-
-            // 23.
-            new RelicRegistration("v2_teapot","Porcelain Tea Pot", new[]{
-                new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
-
-            // 24.
-            new RelicRegistration("v2_AsianTeaPot","Asian Tea Pot", new[]{
-                new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
-
-            // 25.
-            new RelicRegistration("v2_AsianTeaCup","Asian Tea Cup", new[]{
-                new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
-
-            // 26.
-            new RelicRegistration("v2_AsianTeaPotLid","Asian Tea Pot Lid", new[]{
-                new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
-
-            // 26.1
-            new RelicRegistration("v2_PersianRug_4","Regal Rug", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-                        // 26.2
-            new RelicRegistration("Jute_Round_Red_Rug","Regal Round Rug", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-                                    // 26.3
-            new RelicRegistration("v1_2m_semiround_rug","Semi Round Brown Rug", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-                                                // 26.4
-            new RelicRegistration("Jute_Red_Simple_Rug","Jute Round Rug", new[]{
-                new RequirementConfig("Stone",40), new RequirementConfig("FineWood",5)
-            },"A custom decorative piece.","furniture"),
-
-            // 27.
-            new RelicRegistration("v2_ChineseVase","Just a nice Vase", new[]{
-                new RequirementConfig("Crystal",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
-
-            // 28.
-            new RelicRegistration("v2_ChineseTeaSet","Just a nice Tea Set", new[]{
-                new RequirementConfig("Stone",5), new RequirementConfig("Resin",2)
-            },"A custom decorative piece.","clutter"),
-
-            // (Chinese_Lamp_Purple) REMOVED ON PURPOSE
-
-            // 29.
-            new RelicRegistration("Classic_Lamp","Street Lamp", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-
-            // (Classic_Lamp_Pink REMOVED ON PURPOSE)
-
-            // 30.
-            new RelicRegistration("Japanese_Lamp","Japanese Street Lamp", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-
-            // 31.
-            new RelicRegistration("v2_Classic_Iron_Bench","Classic Iron Bench", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4)
-            },"Dvergr Forged Classic Iron Bench.","furniture"),
-
-            // 32.
-            new RelicRegistration("v2_Classic_Double_Lamp","Classic Double Lamp", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"Dvergr Forged Classic Iron 2x Lamp.","building"),
-
-            // 33.
-            new RelicRegistration("Classic_Double_Lamp_2","Classic Double Lamp II", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"Dvergr Forged Classic Iron 2x Lamp.","building"),
-
-            // (Classic_Double_Lamp_Pink_2 REMOVED ON PURPOSE)
-
-            // 34.
-            new RelicRegistration("v2_classic_bin","Classic Garden Bin", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4)
-            },"Dvergr Forged Classic Iron Bin.","furniture"),
-
-            // 35.
-            new RelicRegistration("v2_Classic_Single_Lamp","Classic Single Lamp", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"Dvergr Forged Classic Iron 1x Lamp.","building"),
-
-            // 36.
-            new RelicRegistration("Chinese_Lamp","Chinese Lamp", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-
-            // 37.
-            new RelicRegistration("v2_classic_quad_light","Classic Quad Lamp", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"Dvergr Forged Classic Iron 4x Lamp.","building"),
-
-            // 38.
-            new RelicRegistration("Classic_Wall_Lamp","Classic Wall Lamp", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"Dvergr Forged Classic Iron Wall Lamp.","building"),
-
-            // (Classic_Wall_Lamp_Pink REMOVED ON PURPOSE)
-
-            // 39.
-            new RelicRegistration("Classic_Wall_Lamp_2","Classic Wall Lamp II", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"Dvergr Forged Classic Iron Wall Lamp.","building"),
-
-            // (Classic_Wall_Lamp_Pink_2 REMOVED ON PURPOSE)
-
-            // 40.
+            // 42.
             new RelicRegistration("M_tracks","long track", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
             },"","building"),
 
-            // 41.
+            // 43.
             new RelicRegistration("M_HTrain","Train", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
             },"","building"),
 
-            // 42.
+            // 44.
             new RelicRegistration("tracks_1_2_curved","curved track", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
             },"","building"),
 
-            // 43.
+            // 45.
             new RelicRegistration("tracks_1_2","1/2 track", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
             },"","building"),
 
-            // 44.
-            new RelicRegistration("OdinMozaic","Odin Window", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-            // 45.
-            new RelicRegistration("Pirate_Ship_Cannon","Pirate Ship Cannon", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
             // 46.
-            new RelicRegistration("Pirate_Ship_Cannon_Balls","Pirate Ship Cannon Balls", new[]{
+            new RelicRegistration("Moonforged_Floor","Floor 1x1", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),                
+            },"","building"),
+
+                        // 47.
+            new RelicRegistration("D_Wall","Dragon Wall", new[]{
+                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
+            },"","building"),
+
             // 47.
-            new RelicRegistration("M1857_12Pounder_Cannon_Cannonballs","M1857 12Pounder Cannon Balls", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-            // 48.
-            new RelicRegistration("M1857_12Pounder_Cannon","M1857 12Pounder Cannon", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-            // 49.
-            new RelicRegistration("BrownBearMozaic","Brown Bear Window", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-            //  50.
-            new RelicRegistration("GreenCloverMozaic","Green Clover Window", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-            
-            // 51.
-            new RelicRegistration("CrowMozaic","Crow Window", new[]{
+            new RelicRegistration("DragonPen","Dragon Pen", new[]{
                 new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
             },"","building"),
 
-                        // 52.
-            new RelicRegistration("RoundMozaic","Round Window", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
 
-            // 53.
-            new RelicRegistration("ChurchMozaic","Round Church Window", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-
-                        // 54.
-            new RelicRegistration("ChirstmasMozaic_1","Christmas Window I", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building"),
-
-            
-                        // 55.
-            new RelicRegistration("ChirstmasMozaic_2","Christmas Window II", new[]{
-                new RequirementConfig("Iron",10), new RequirementConfig("Wood",4), new RequirementConfig("Resin",4)
-            },"","building")
         };
 
         public static IEnumerable<string> GetAllCategories() =>
@@ -384,9 +133,7 @@ namespace Caenos.CaenosRelics
 
             HashSet<string> ceramic = new()
             {
-                "v2_teapot","v2_cup1","v2_justcup1","v2_justplate1",
-                "v2_bigplate","v2_AsianTeaPot","v2_AsianTeaCup",
-                "v2_AsianTeaPotLid"
+                ""
             };
 
             bool isCeramic = ceramic.Contains(reg.PrefabName);
@@ -453,6 +200,28 @@ namespace Caenos.CaenosRelics
                 prefab.AddComponent<LampColorSwitcher>();
             }
 
+            if (reg.PrefabName == "DragonPen")
+            {
+                ConfigureDragonPenDoors(prefab, znv, bundle);
+            }
+
+            // Force proper shadows for all window prefabs
+            bool isWindow = reg.DisplayName != null && reg.DisplayName.ToLowerInvariant().Contains("window");
+            if (!isWindow)
+            {
+                isWindow = reg.PrefabName != null && reg.PrefabName.ToLowerInvariant().Contains("mozaic");
+            }
+            if (isWindow)
+            {
+                Renderer[] renderers = prefab.GetComponentsInChildren<Renderer>(true);
+                foreach (Renderer r in renderers)
+                {
+                    if (!r) continue;
+                    r.shadowCastingMode = ShadowCastingMode.On;
+                    r.receiveShadows = true;
+                }
+            }
+
             var config = new PieceConfig
             {
                 PieceTable = "Hammer",
@@ -462,6 +231,174 @@ namespace Caenos.CaenosRelics
             };
 
             PieceManager.Instance.AddPiece(new CustomPiece(prefab, true, config));
+        }
+
+        private static void ConfigureDragonPenDoors(GameObject prefab, ZNetView rootZNetView, AssetBundle bundle)
+        {
+            if (prefab == null || rootZNetView == null) return;
+
+            foreach (ZNetView childZNetView in prefab.GetComponentsInChildren<ZNetView>(true))
+            {
+                if (childZNetView != null && childZNetView != rootZNetView)
+                {
+                    UnityEngine.Object.DestroyImmediate(childZNetView, true);
+                }
+            }
+
+            GameObject mainGateOpenSfx = bundle != null ? bundle.LoadAsset<GameObject>("sfx_M_Dragongate_Open") : null;
+            GameObject mainGateCloseSfx = bundle != null ? bundle.LoadAsset<GameObject>("sfx_M_Dragongate_Close") : null;
+            GameObject smallDoorOpenSfx = bundle != null ? bundle.LoadAsset<GameObject>("v2_sfx_door_open") : null;
+            GameObject smallDoorCloseSfx = bundle != null ? bundle.LoadAsset<GameObject>("v2_sfx_door_close") : null;
+
+            if (mainGateOpenSfx == null)
+            {
+                Debug.LogWarning("[CaenosRelics] Missing DragonPen main gate open SFX prefab: sfx_M_Dragongate_Open");
+            }
+
+            if (mainGateCloseSfx == null)
+            {
+                Debug.LogWarning("[CaenosRelics] Missing DragonPen main gate close SFX prefab: sfx_M_Dragongate_Close");
+            }
+
+            if (smallDoorOpenSfx == null)
+            {
+                Debug.LogWarning("[CaenosRelics] Missing DragonPen small door open SFX prefab: v2_sfx_door_open");
+            }
+
+            if (smallDoorCloseSfx == null)
+            {
+                Debug.LogWarning("[CaenosRelics] Missing DragonPen small door close SFX prefab: v2_sfx_door_close");
+            }
+
+            string[] doorNames =
+            {
+                "MainGate",
+                "Left_F",
+                "Right_F",
+                "Left_B",
+                "Right_B",
+                "Left_F_B",
+                "Right_F_B",
+                "Left_B_B",
+                "Right_B_B"
+            };
+
+            foreach (string doorName in doorNames)
+            {
+                Transform doorTransform = FindDeepChild(prefab.transform, doorName);
+                if (doorTransform == null)
+                {
+                    Debug.LogWarning($"[CaenosRelics] DragonPen child door not found: {doorName}");
+                    continue;
+                }
+
+                if (doorName == "MainGate")
+                {
+                    ConfigureChildDoor(doorTransform.gameObject, rootZNetView, doorName, mainGateOpenSfx, mainGateCloseSfx);
+                }
+                else
+                {
+                    ConfigureChildDoor(doorTransform.gameObject, rootZNetView, doorName, smallDoorOpenSfx, smallDoorCloseSfx);
+                }
+            }
+        }
+
+        private static void ConfigureChildDoor(GameObject doorObject, ZNetView rootZNetView, string doorID, GameObject openSfxPrefab, GameObject closeSfxPrefab)
+        {
+            if (doorObject == null || rootZNetView == null) return;
+
+            Door sourceDoor = doorObject.GetComponent<Door>();
+            if (sourceDoor == null)
+            {
+                sourceDoor = doorObject.GetComponentInChildren<Door>(true);
+            }
+
+            CustomChildDoor customDoor = doorObject.GetComponent<CustomChildDoor>();
+            if (customDoor == null)
+            {
+                customDoor = doorObject.AddComponent<CustomChildDoor>();
+            }
+
+            customDoor.m_doorID = doorID;
+            customDoor.m_rootZNetView = rootZNetView;
+            customDoor.m_animator = CustomChildDoor.FindAnimatorComponent(doorObject);
+
+            if (sourceDoor != null)
+            {
+                customDoor.m_name = sourceDoor.m_name;
+                customDoor.m_keyItem = sourceDoor.m_keyItem;
+                customDoor.m_canNotBeClosed = sourceDoor.m_canNotBeClosed;
+                customDoor.m_invertedOpenClosedText = sourceDoor.m_invertedOpenClosedText;
+                customDoor.m_checkGuardStone = sourceDoor.m_checkGuardStone;
+                customDoor.m_openEnable = sourceDoor.m_openEnable;
+                customDoor.m_openEffects = sourceDoor.m_openEffects;
+                customDoor.m_closeEffects = sourceDoor.m_closeEffects;
+                customDoor.m_lockedEffects = sourceDoor.m_lockedEffects;
+            }
+            else
+            {
+                customDoor.m_name = doorObject.name;
+            }
+
+            if (openSfxPrefab != null)
+            {
+                customDoor.m_openEffects = CreateSingleEffectList(openSfxPrefab);
+            }
+
+            if (closeSfxPrefab != null)
+            {
+                customDoor.m_closeEffects = CreateSingleEffectList(closeSfxPrefab);
+            }
+
+            foreach (Door vanillaDoor in doorObject.GetComponentsInChildren<Door>(true))
+            {
+                if (vanillaDoor != null)
+                {
+                    UnityEngine.Object.DestroyImmediate(vanillaDoor, true);
+                }
+            }
+        }
+
+        private static EffectList CreateSingleEffectList(GameObject effectPrefab)
+        {
+            EffectList effectList = new EffectList();
+
+            if (effectPrefab == null)
+            {
+                effectList.m_effectPrefabs = new EffectList.EffectData[0];
+                return effectList;
+            }
+
+            effectList.m_effectPrefabs = new[]
+            {
+                new EffectList.EffectData
+                {
+                    m_prefab = effectPrefab
+                }
+            };
+
+            return effectList;
+        }
+
+        private static Transform FindDeepChild(Transform parent, string childName)
+        {
+            if (parent == null) return null;
+
+            foreach (Transform child in parent)
+            {
+                if (child.name == childName)
+                {
+                    return child;
+                }
+
+                Transform result = FindDeepChild(child, childName);
+                if (result != null)
+                {
+                    return result;
+                }
+            }
+
+            return null;
         }
     }
 }
